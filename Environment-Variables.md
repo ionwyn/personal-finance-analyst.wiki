@@ -9,8 +9,6 @@ npm run secrets
 
 Use separate generated values for `NEXTAUTH_SECRET`, `TOKEN_ENCRYPTION_KEY`, `CRON_SECRET`, and optionally `METRICS_TOKEN`.
 
-# Environment Variables
-
 ## Quick Reference
 
 | Variable | Required | Purpose |
