@@ -1,4 +1,4 @@
 # Database Design
 
 TODO
-<img width="3456" height="6096" alt="diagram" src="https://github.com/user-attachments/assets/b3fdb919-430a-4e58-b468-90916df4e267" />
+<img width="1000" height="1764" alt="diagram" src="https://github.com/user-attachments/assets/1f8f59ac-02db-4478-8fd2-abb29defac47" />
