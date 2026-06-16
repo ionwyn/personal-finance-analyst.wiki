@@ -29,7 +29,11 @@ Use separate generated values for `NEXTAUTH_SECRET`, `TOKEN_ENCRYPTION_KEY`, `CR
 | `SNAPTRADE_CONSUMER_KEY` | No | SnapTrade integration |
 | `SNAPTRADE_USER_ID` | No | SnapTrade integration |
 | `SNAPTRADE_USER_SECRET_ENCRYPTED` | No | SnapTrade integration |
-| `TWELVEDATA_API_KEY` | No | Market/price data |
+| `TWELVEDATA_API_KEY` | No | Security/symbol logos (TwelveData) |
+| `FRED_API_KEY` | No | Macro series: yield curve, CPI, policy rate (FRED) |
+| `FMP_API_KEY` | No | Financial Modeling Prep fallback provider |
+| `ALPHA_VANTAGE_API_KEY` | No | Alpha Vantage fallback provider |
+| `FINNHUB_API_KEY` | No | Earnings, insider trades, recommendation trends (Finnhub) |
 | `TOKEN_ENCRYPTION_KEY` | **Yes** | Encrypts stored access tokens |
 | `CRON_SECRET` | **Yes** | Secures the sync cron endpoint |
 | `METRICS_TOKEN` | No | Secures a metrics endpoint |
@@ -160,9 +164,43 @@ These four variables are only needed if you use the SnapTrade integration for in
 ## Twelve Data *(optional)*
 
 ### `TWELVEDATA_API_KEY`
-API key for [Twelve Data](https://twelvedata.com), used to fetch real-time and historical market prices (e.g. for investment account valuations).
+API key for [Twelve Data](https://twelvedata.com), used to fetch security and symbol logo images displayed next to holdings and watchlist entries.
 
-Only required if market price lookups are enabled. Sign up at twelvedata.com for a free tier key.
+Sign up at twelvedata.com for a free tier key.
+
+---
+
+## Market Data *(all optional)*
+
+These variables enable the market intelligence layer: live quotes, macro series, insider trades, analyst consensus, and earnings data. The app runs without them, but Markets, Portfolio position pages, and the Monitor tab will show empty or degraded panels.
+
+---
+
+### `FRED_API_KEY`
+API key for the [Federal Reserve Economic Data](https://fred.stlouisfed.org) (FRED) API. Used to fetch macro time series: treasury yield curves, CPI, the federal funds rate, and other indicators displayed in the macro panel.
+
+Sign up at [fred.stlouisfed.org/docs/api/api_key.html](https://fred.stlouisfed.org/docs/api/api_key.html) for a free key.
+
+---
+
+### `FINNHUB_API_KEY`
+API key for [Finnhub](https://finnhub.io). Used to fetch earnings surprises, analyst recommendation trends, insider transaction data, and company peers displayed on position and symbol pages.
+
+Sign up at finnhub.io for a free tier key (60 req/min).
+
+---
+
+### `FMP_API_KEY`
+API key for [Financial Modeling Prep](https://financialmodelingprep.com). Optional fallback provider for company financials. Sign up at financialmodelingprep.com for a free tier key (250 req/day).
+
+---
+
+### `ALPHA_VANTAGE_API_KEY`
+API key for [Alpha Vantage](https://www.alphavantage.co). Optional fallback market data provider. Sign up at alphavantage.co for a free tier key.
+
+---
+
+> **SEC EDGAR** and **Statistics Canada** do not require API keys. EDGAR uses the first address from `ADMIN_EMAILS` as its required `User-Agent` contact string.
 
 ---
 
